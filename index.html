@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Bow Accessories</title>
+  <style>
+    :root{
+      --blush:#f3c7d9;
+      --rose:#e9b7c8;
+      --wine:#5f0f26;
+      --mauve:#b88ac8;
+      --lavender:#d7b6ea;
+      --cream:#f6f1eb;
+      --taupe:#8a6c55;
+      --ink:#2f2528;
+      --muted:#6a5c60;
+      --card:#fffafc;
+      --shadow:0 16px 40px rgba(78, 38, 57, 0.12);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#fff9fb 0%, #f8f1f4 100%);
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px, calc(100% - 40px)); margin:0 auto}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(14px);
+      background:rgba(255,249,251,.78);
+      border-bottom:1px solid rgba(95,15,38,.08);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.02em}
+    .brand-badge{
+      width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--blush),#fff);border:2px solid rgba(95,15,38,.12); color:var(--wine); font-size:20px;
+      box-shadow:var(--shadow);
+    }
+    .nav-links{display:flex;gap:24px;color:var(--muted);font-size:14px}
+    .cta{
+      background:var(--wine); color:white; padding:12px 18px; border-radius:999px; font-weight:600;
+      box-shadow:var(--shadow);
+    }
+    .hero{padding:56px 0 36px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .eyebrow{display:inline-block;background:#fff;padding:8px 14px;border-radius:999px;color:var(--wine);font-size:13px;font-weight:700;border:1px solid rgba(95,15,38,.08)}
+    h1{font-size:clamp(2.7rem,7vw,5.4rem);line-height:.95;margin:18px 0 18px;letter-spacing:-.05em}
+    .hero p{font-size:1.1rem;line-height:1.7;color:var(--muted);max-width:640px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .secondary{padding:12px 18px;border-radius:999px;background:white;border:1px solid rgba(95,15,38,.1);font-weight:600}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+    .stat{background:var(--card);padding:20px;border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(95,15,38,.05)}
+    .stat strong{display:block;font-size:1.2rem;color:var(--wine)}
+    .stat span{color:var(--muted);font-size:.95rem;line-height:1.5}
+    .hero-card{
+      background:linear-gradient(160deg,#f7d7e3 0%,#e8c4ef 45%, #f5efea 100%);
+      border-radius:36px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .hero-card::before,.hero-card::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.45}
+    .hero-card::before{width:220px;height:220px;background:#fff;top:-60px;right:-70px}
+    .hero-card::after{width:180px;height:180px;background:#d28cab;bottom:-70px;left:-50px}
+    .collage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .polaroid,.photo-card{background:white;border-radius:24px;box-shadow:0 12px 26px rgba(53,27,36,.14);overflow:hidden;position:relative}
+    .polaroid{padding:12px 12px 20px;transform:rotate(-4deg);margin-top:24px}
+    .polaroid:nth-child(2){transform:rotate(6deg);margin-top:0}
+    .photo-card img,.polaroid img{width:100%;height:100%;object-fit:cover}
+    .feature-strip{padding:24px 0 8px}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .feature{background:rgba(255,255,255,.75);border:1px solid rgba(95,15,38,.06);border-radius:24px;padding:22px}
+    .feature h3{margin:0 0 10px;font-size:1rem}
+    .feature p{margin:0;color:var(--muted);line-height:1.6;font-size:.95rem}
+    section{padding:72px 0}
+    .section-title{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.04em;line-height:1.02;margin:0 0 14px}
+    .section-lead{color:var(--muted);font-size:1.03rem;line-height:1.7;max-width:760px;margin-bottom:28px}
+    .about-grid,.strategy-grid,.results-grid,.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+    .card{background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid rgba(95,15,38,.06)}
+    .bullet-list{padding-left:22px;margin:0;display:grid;gap:12px;line-height:1.6;color:var(--ink)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .soft{background:linear-gradient(180deg,#fff 0%,#fff7fa 100%)}
+    .pill{display:inline-block;background:rgba(95,15,38,.07);color:var(--wine);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:16px}
+    .gallery .big{grid-row:span 2}
+    .gallery .tile{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);min-height:220px}
+    .gallery .tile img{width:100%;height:100%;object-fit:cover}
+    .audience-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .audience-grid h3{margin-top:0}
+    .mini{font-size:.95rem;color:var(--muted);line-height:1.65}
+    .segment{background:linear-gradient(135deg,#23171c,#41242f);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:18px}
+    .segment small{opacity:.75;letter-spacing:.08em}
+    .segment h4{font-size:1.85rem;margin:8px 0 10px;line-height:1}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .kpi .box{background:#fff;border:1px solid rgba(95,15,38,.06);padding:18px;border-radius:20px}
+    .kpi h4{margin:0 0 8px}
+    .swot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .swot-card{padding:24px;border-radius:24px;box-shadow:var(--shadow)}
+    .swot-card h3{margin-top:0}
+    .swot-s{background:#f2e9f7}.swot-w{background:#f9e1f1}.swot-o{background:#f1f1f1}.swot-t{background:#ead8c5}
+    .results-visual{display:grid;gap:16px}
+    .metric-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .metric-banner .metric{background:linear-gradient(180deg,#fff,#fff5f9);padding:20px;border-radius:22px;border:1px solid rgba(95,15,38,.06);box-shadow:var(--shadow)}
+    .metric strong{display:block;font-size:1.05rem;color:var(--wine);margin-bottom:6px}
+    .metric span{color:var(--muted);line-height:1.55}
+    .social-proof{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .quote{font-size:1.15rem;line-height:1.7;color:var(--muted)}
+    .footer{padding:36px 0 50px;color:var(--muted);font-size:.95rem}
+    .footer-top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid rgba(95,15,38,.08);padding-top:24px}
+
+    @media (max-width: 1000px){
+      .hero-grid,.about-grid,.strategy-grid,.results-grid,.cta-grid,.social-proof,.gallery,.audience-grid,.swot-grid,.feature-grid,.metric-banner{grid-template-columns:1fr 1fr}
+      .gallery .big{grid-row:span 1}
+    }
+    @media (max-width: 760px){
+      .nav-links{display:none}
+      .hero-grid,.about-grid,.strategy-grid,.results-grid,.cta-grid,.social-proof,.gallery,.audience-grid,.swot-grid,.feature-grid,.stats,.split,.metric-banner,.kpi{grid-template-columns:1fr}
+      h1{font-size:3.1rem}
+      .container{width:min(100% - 24px, 1180px)}
+      section{padding:54px 0}
+      .footer-top{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">B</div>
+        <div>
+          <div>Bloom &amp; Bow</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:500">Handmade accessories from Toronto</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#details">Details</a>
+        <a href="#gallery">Collection</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#gallery">Shop the Collection</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Female-owned • Handmade • Toronto local</span>
+        <h1>Soft statement pieces made to feel special.</h1>
+        <p>
+          Bloom &amp; Bow creates handmade bows, clips, headbands, and accessory pieces that blend elegance, texture, and charm. Each design is made to feel personal, polished, and gift-worthy, with a soft luxury look that still feels warm and wearable.
+        </p>
+        <div class="hero-actions">
+          <a class="cta" href="#gallery">View Collection</a>
+          <a class="secondary" href="#about">Discover the Brand</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Handmade finish</strong><span>Thoughtfully crafted pieces with delicate folds, pearls, and rich textures.</span></div>
+          <div class="stat"><strong>Giftable style</strong><span>Designed to feel beautiful for everyday wear, special occasions, and thoughtful gifting.</span></div>
+          <div class="stat"><strong>Toronto-made</strong><span>A local brand rooted in care, creativity, and small-business charm.</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="collage">
+          <div class="photo-card" style="grid-row:span 2">
+            <img src="assets/bb1.png" alt="Light blue Bloom and Bow flower accessory on velvet" />
+          </div>
+          <div class="polaroid"><img src="assets/bb3.png" alt="Silver Bloom and Bow accessories on blue velvet" /></div>
+          <div class="polaroid"><img src="assets/bb9.png" alt="Red Bloom and Bow floral headpiece styling" /></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="feature-strip">
+    <div class="container feature-grid">
+      <div class="feature"><h3>Elegant textures</h3><p>Satin, velvet, pearls, and soft folds create a romantic and elevated finish.</p></div>
+      <div class="feature"><h3>Made with care</h3><p>Each piece feels handmade in the best way: detailed, thoughtful, and full of character.</p></div>
+      <div class="feature"><h3>Versatile styling</h3><p>Perfect for gifting, dressing up everyday looks, or adding charm to special moments.</p></div>
+      <div class="feature"><h3>Distinctive aesthetic</h3><p>Bloom &amp; Bow stands out through jewel tones, soft palettes, and editorial-inspired product styling.</p></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="card soft">
+        <span class="pill">Our story</span>
+        <h2 class="section-title">A small brand built on beauty, detail, and heart.</h2>
+        <p class="section-lead" style="margin-bottom:0">
+          Bloom &amp; Bow is a Toronto-based handmade accessories brand with a love for timeless styling and carefully finished details. The brand brings together softness and statement, creating pieces that feel feminine, polished, and one of a kind.
+        </p>
+      </div>
+      <div class="card">
+        <ul class="bullet-list">
+          <li>Handmade bows, clips, headbands, and accessory pieces</li>
+          <li>Designed with a soft luxury look that still feels wearable and approachable</li>
+          <li>Created for women, children, gift buyers, and anyone who loves elegant details</li>
+          <li>Made to be memorable through colour, texture, and craftsmanship</li>
+          <li>Rooted in the charm of supporting a local, female-owned small business</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" class="soft">
+    <div class="container">
+      <h2 class="section-title">What you can expect</h2>
+      <p class="section-lead">This section keeps the same layout as before, but now it focuses on the kind of information customers usually want to see when visiting a brand website.</p>
+      <div class="split">
+        <div class="card">
+          <span class="pill">Why customers love Bloom &amp; Bow</span>
+          <ul class="bullet-list">
+            <li>Handmade designs that feel unique instead of mass produced</li>
+            <li>Elegant colour palettes and refined styling that photograph beautifully</li>
+            <li>Pieces that work for gifting, celebrations, photos, and everyday wear</li>
+            <li>A balance of softness, femininity, and standout detail</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">Signature brand feel</span>
+          <ul class="bullet-list">
+            <li>Romantic textures like satin, velvet, pearls, and mirror styling</li>
+            <li>A curated mix of blush, silver, emerald, sapphire, and deep red tones</li>
+            <li>Locally made pieces with a boutique-style presentation</li>
+            <li>An overall look that feels graceful, polished, and intentionally styled</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">A curated Bloom &amp; Bow collection</h2>
+      <p class="section-lead">The photos below highlight the updated collection imagery you provided, showing the brand through close-up details, rich fabrics, soft backgrounds, and a refined handcrafted finish.</p>
+      <div class="gallery">
+        <div class="tile big"><img src="assets/bb2.png" alt="Multiple Bloom and Bow accessories arranged together" /></div>
+        <div class="tile"><img src="assets/bb4.png" alt="Green Bloom and Bow flower accessory" /></div>
+        <div class="tile"><img src="assets/bb5.png" alt="Silver Bloom and Bow flower accessory on pink mirror" /></div>
+        <div class="tile"><img src="assets/bb6.png" alt="Turquoise Bloom and Bow pair with pen styling" /></div>
+        <div class="tile"><img src="assets/bb7.png" alt="Black Bloom and Bow accessory on marble with mirror" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="container">
+      <h2 class="section-title">Designed for meaningful moments</h2>
+      <p class="section-lead">This section replaces the old audience and platform strategy content with customer-facing website copy about product use, styling, and brand value.</p>
+      <div class="audience-grid">
+        <div class="card">
+          <h3>Perfect for</h3>
+          <p class="mini">Bloom &amp; Bow pieces are suited for everyday styling, birthdays, family photos, dress-up moments, gifting, and adding a soft statement to special occasions.</p>
+          <div class="kpi">
+            <div class="box"><h4>Everyday wear</h4><div class="mini">Easy to style with simple outfits that need one standout detail.</div></div>
+            <div class="box"><h4>Special events</h4><div class="mini">A polished finish for celebrations, photoshoots, and memorable moments.</div></div>
+            <div class="box"><h4>Thoughtful gifts</h4><div class="mini">Beautiful pieces that feel personal and ready to gift.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Crafted with character</h3>
+          <div class="segment">
+            <small>SIGNATURE STYLE</small>
+            <h4>Soft, elegant, and eye-catching</h4>
+            <div>Each piece is designed to feel delicate up close while still making a statement in a full look.</div>
+          </div>
+          <p class="mini"><strong>Colour-forward:</strong> From soft blush and silver to rich jewel tones, the colour range gives the collection both versatility and personality.</p>
+          <p class="mini"><strong>Texture-led:</strong> Folded satin, ribbed ribbon, pearls, and metallic accents create dimension and a handmade finish.</p>
+          <p class="mini"><strong>Photo-ready:</strong> The brand aesthetic is intentionally polished, making each piece feel boutique and elevated.</p>
+        </div>
+        <div class="card">
+          <h3>Shopping experience</h3>
+          <p class="mini">A Bloom &amp; Bow website should feel warm, easy to browse, and visually beautiful, just like the products themselves.</p>
+          <ul class="bullet-list" style="margin-top:16px">
+            <li>Clear product categories for bows, clips, headbands, and gift ideas</li>
+            <li>Close-up imagery that highlights texture and craftsmanship</li>
+            <li>Simple contact and order inquiry options</li>
+            <li>Space for future product drops and seasonal collections</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why Bloom &amp; Bow stands out</h2>
+      <p class="section-lead">This section replaces the old competitive analysis with website-friendly brand value messaging.</p>
+      <div class="swot-grid">
+        <div class="swot-card swot-s">
+          <h3>Handcrafted</h3>
+          <ul class="bullet-list">
+            <li>Thoughtful folds and finishes</li>
+            <li>Pieces that feel personal</li>
+            <li>Detail-driven design language</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-w">
+          <h3>Elegant</h3>
+          <ul class="bullet-list">
+            <li>Soft luxury styling</li>
+            <li>Romantic colour palettes</li>
+            <li>Refined, feminine presentation</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-o">
+          <h3>Versatile</h3>
+          <ul class="bullet-list">
+            <li>Suitable for women and children</li>
+            <li>Works for gifts and events</li>
+            <li>Easy to style across occasions</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-t">
+          <h3>Local</h3>
+          <ul class="bullet-list">
+            <li>Toronto small-business charm</li>
+            <li>Female-owned identity</li>
+            <li>Community-rooted feel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="container results-grid">
+      <div>
+        <h2 class="section-title">A closer look at the collection</h2>
+        <p class="section-lead">This section now works like a website feature block instead of an ad-results section, using the same format to highlight what the collection offers.</p>
+        <div class="metric-banner">
+          <div class="metric"><strong>Soft tones</strong><span>Blush, silver, pearl, and airy pastels for an elegant finish.</span></div>
+          <div class="metric"><strong>Rich tones</strong><span>Emerald, sapphire, black, and deep red for stronger statement pieces.</span></div>
+          <div class="metric"><strong>Styled details</strong><span>Mirrors, velvet, pearls, and gold accents elevate every photo.</span></div>
+          <div class="metric"><strong>Gift-worthy</strong><span>Every piece feels polished enough to give and special enough to keep.</span></div>
+        </div>
+      </div>
+      <div class="results-visual">
+        <div class="card" style="padding:14px"><img src="assets/bb8.png" alt="Blue and yellow Bloom and Bow accessory with jewellery styling" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container social-proof">
+      <div class="card">
+        <span class="pill">Bloom &amp; Bow promise</span>
+        <ul class="bullet-list">
+          <li>Beautiful pieces designed to feel memorable</li>
+          <li>Handmade charm without losing a polished finish</li>
+          <li>Photography and styling that reflect the care behind the brand</li>
+          <li>A collection that feels feminine, graceful, and distinctive</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill">Brand feeling</span>
+        <p class="quote">Bloom &amp; Bow is for customers who want accessories that feel softer, prettier, and more personal than typical store-bought pieces. The brand’s strength is not just the product itself, but the feeling it creates around it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="soft">
+    <div class="container cta-grid">
+      <div class="card soft">
+        <span class="pill">Bloom &amp; Bow Accessories</span>
+        <h2 class="section-title">Made to be noticed, styled to be remembered.</h2>
+        <p class="section-lead" style="margin-bottom:0">This updated website concept keeps the original format, swaps in the new product photos you provided, and shifts the content into a more natural customer-facing brand website.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What could be added next</h3>
+        <ul class="bullet-list">
+          <li>Individual product pages with names, prices, and descriptions</li>
+          <li>A contact or inquiry form for orders and custom requests</li>
+          <li>Shipping, pickup, and care information</li>
+          <li>Seasonal collections and featured best sellers</li>
+          <li>Instagram and Pinterest links once the live accounts are ready</li>
+        </ul>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="cta" href="#">Instagram</a>
+          <a class="secondary" href="#">Pinterest</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div>
+        <strong>Bloom &amp; Bow Accessories</strong><br>
+        Handmade accessories with a soft, local, editorial feel.
+      </div>
+      <div>Updated with the new collection images and customer-facing website copy.</div>
+    </div>
+  </footer>
+</body>
+</html>
